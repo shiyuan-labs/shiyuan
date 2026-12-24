@@ -18,6 +18,8 @@ semantic versioning for releases once versioned artifacts exist.
   generator and SHA-256 manifest; no third-party stock imagery is bundled.
 - Clean Community migration baseline, locked dependency manifests, secret
   scanning configuration, and least-privilege CI for pull requests.
+- Refreshed transitive frontend/administrator build-tool locks to clear the
+  initial Dependabot alerts; CI now audits the full npm dependency graph.
 
 ### Notes
 
