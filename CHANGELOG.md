@@ -12,8 +12,14 @@ semantic versioning for releases once versioned artifacts exist.
 - Project README, roadmap, edition boundary, and repository-sync ADRs.
 - Contribution, code-of-conduct, security, support, and governance policies.
 - Issue and pull-request templates.
+- Initial Community source snapshot: ASP.NET Core API, React storefront,
+  separately built administration application, tests, and deployment examples.
+- Procedural, project-original demo covers and avatars with a reproducible
+  generator and SHA-256 manifest; no third-party stock imagery is bundled.
+- Clean Community migration baseline, locked dependency manifests, secret
+  scanning configuration, and least-privilege CI for pull requests.
 
 ### Notes
 
-- This repository is a documentation-only governance baseline. No application
-  source or runnable release is included yet.
+- Pre-alpha source snapshot only. No tagged release, production-readiness claim,
+  or commercial support offering exists yet.

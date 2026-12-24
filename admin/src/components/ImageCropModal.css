@@ -1,0 +1,42 @@
+.image-crop {
+  display: grid;
+  gap: 14px;
+}
+
+.image-crop__stage {
+  position: relative;
+  height: 380px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #111;
+}
+
+.image-crop__controls {
+  display: grid;
+  gap: 12px;
+}
+
+.image-crop__controls > div {
+  display: grid;
+  gap: 6px;
+}
+
+.image-crop__zoom {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px !important;
+}
+
+.image-crop__actions {
+  justify-content: flex-end;
+}
+
+.image-crop__hint {
+  display: block;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+@media (max-width: 640px) {
+  .image-crop__stage { height: 300px; }
+}

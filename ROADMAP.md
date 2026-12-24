@@ -20,7 +20,7 @@ Git.
 
 ## M0 — Governance bootstrap
 
-**State:** current milestone.
+**State:** complete.
 
 **Deliverables**
 
@@ -32,8 +32,8 @@ Git.
 
 **Exit criteria**
 
-- The public repository contains governance documents only and states clearly
-  that no runnable source or release exists yet.
+- The governance baseline was published before any source import and clearly
+  stated that no runnable release existed at bootstrap.
 - No legacy internal documentation, secrets, or private source is included.
 - The initial commit is signed off and pushed to `main`.
 
@@ -41,6 +41,9 @@ Git.
 
 **Goal:** prepare a clean, self-contained Community source snapshot from the
 private baseline.
+
+**State:** current milestone. The reviewed snapshot is on the import pull
+request; CI observation and the remaining exit checks still apply.
 
 **Work**
 

@@ -1,9 +1,8 @@
 # Contributing to Shiyuan
 
 Thank you for considering a contribution. Shiyuan Community Edition is in
-**pre-alpha**. The public repository currently contains governance documents;
-source code and local development commands will be added with the initial
-Community snapshot.
+**pre-alpha**. The initial Community source snapshot is in this repository;
+it is not a supported production release yet.
 
 ## Before you start
 
@@ -40,8 +39,6 @@ There is no guarantee that every issue receives a response or is accepted.
 
 ## Development workflow
 
-These steps apply after the first source snapshot lands:
-
 1. Fork or create a topic branch from `main`.
 2. Keep changes focused; separate pure refactors from behavior changes.
 3. Add or update tests and contracts together with code.
@@ -53,8 +50,8 @@ Suggested branch prefixes are `feat/`, `fix/`, `docs/`, `refactor/`, and
 `test/`. Commit messages should use `type(scope): summary`, for example
 `fix(payment): reject duplicate refund notification`.
 
-Required checks will include backend tests, frontend/Admin tests and builds,
-and dependency/security checks once CI is configured. A pull request that
+Required checks include backend tests and package audit, plus storefront and
+administration tests, production builds, and package audits. A pull request that
 changes payment, order, wallet, refund, authentication, or permission logic
 must add coverage for the relevant failure paths, not only the happy path.
 

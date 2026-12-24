@@ -1,0 +1,32 @@
+{
+  "license": "Apache-2.0",
+  "origin": "Generated procedurally for Shiyuan by frontend/scripts/generate-original-artwork.py; no third-party source imagery.",
+  "files": {
+    "avatars/builtin/anime-cat.svg": "6f7d4c97c4f012245055bf95ea846fc6cc1d14db3daec05560dc1ea20d9063c4",
+    "avatars/builtin/anime-dog.svg": "a0de322d387924dafbdd2da77b8b822248cdb91b7fd976c70d8c4a13e2e6c6b7",
+    "avatars/builtin/anime-female-cool.svg": "f53a97baa43fdca19c2ad988bb71d8bb6706fe66a548e0c96d81f12a7c07e028",
+    "avatars/builtin/anime-female-sweet.svg": "073e0f3d2c61c592457cb2a048bc203e0b447cfd2bbc33d2858a4a6616883930",
+    "avatars/builtin/anime-fox.svg": "8d4a92b36269082f6211da56d14913839c55d38804e210f76e2d55cfdbc29a8b",
+    "avatars/builtin/anime-male-cool.svg": "64df969cafe4a65f7b868d70ad6cfdc108a323b020065a5ab19ff3dce0d725fe",
+    "avatars/builtin/anime-male-gentle.svg": "bc78c4d3ed55d3db1fd1a38e4d98c1a7e689d813bc9b43ae6b5f17bb5b62b994",
+    "avatars/builtin/anime-neutral.svg": "fa4b697416477616fcb9e0dd6dd841f95858a11df6ddd246d45468dea96d0503",
+    "avatars/builtin/pixel-cat.svg": "b796589659b9a55a5ba0bb9858b5e103e37732e8ac5f4bb7310407e55c78e872",
+    "avatars/builtin/pixel-dog.svg": "8b79d75c201f8de88b8346ca4a2fdaee44d7cb690330be3fcacf9d2fd3ec0e28",
+    "avatars/builtin/pixel-female-green.svg": "1809e80a4d8c2ec212de73c57d3c50fe037b151b5b9f2dd6a952f5f99d0c9e6c",
+    "avatars/builtin/pixel-female-pink.svg": "23af10838b0455cc1ae5b5c1f3ea3337f1ba185ee77eeae154884d4055bbd167",
+    "avatars/builtin/pixel-male-blue.svg": "c0ab9088c6dea30dce996545b8fd55135156ea0735081ff0c33fb5e863c83b3b",
+    "avatars/builtin/pixel-male-red.svg": "6c65e65081cbd6a9f0d9928a170d4770f47f49ac08c372168c012c045f6d7246",
+    "avatars/builtin/pixel-panda.svg": "5b0563563612a5b12aa0409ff5a92cf7578dd7fde4522bf2ded55e28e9965c71",
+    "avatars/builtin/pixel-penguin.svg": "8e9aaee114e8b06a788a5f3bac002bca6532b052032befe6cb16a9f9af456889",
+    "covers/article-mvp.jpg": "d5850fefa86ccc863d93688e077c2e93250fa96e88437c77a73c39e221cb18b5",
+    "covers/bundle.jpg": "3745f316bde7c6e63726c9cda1f250ca310d26644acc67169cfcfa8d674e8364",
+    "covers/campaign.jpg": "bcf9c0afbaabcd2ea8c7a7e25c6a13e7db05e7c26da0490eac57685e63f61564",
+    "covers/growth-topic.jpg": "329fd8ab2af6b112b4824703a386487ab360c6bfa25b9a4d13a10202a521e4c6",
+    "covers/guide.jpg": "1308b55fe751513ff0850d145791d53363f2a0623b8a8f8bcad3c371c1f3116c",
+    "covers/mobile.jpg": "5ea347c64533d104bf93bff567d72bba84661db9b0615e332a01db970ac0ed2a",
+    "covers/og-image.jpg": "b6b05e5b065291f76dff61699cce24361ada11ed3380f08bad543919cc476e20",
+    "covers/pc.jpg": "56f5d9837dff3889ff2dbeeeb9b6d105028d45f2bfa8665fc429f0c43cbb9b7e",
+    "covers/vip.jpg": "4d4edabb27d61a043ba282a9f1976bb1d3e38874d1ca95cd39a574ae430e3675",
+    "covers/web.jpg": "f2c273f7c0c650d92d490be3398da84b9138ff7c7e5641e8e65398b0a0e61c29"
+  }
+}

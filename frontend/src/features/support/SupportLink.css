@@ -1,0 +1,95 @@
+.support-link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: 48px;
+  margin: var(--space-2) 0;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--action);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--text-primary);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+
+.support-link:active {
+  background: var(--action-soft);
+  transform: scale(0.995);
+}
+
+.support-link__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-full);
+  background: var(--surface-1);
+  color: var(--action-ink);
+}
+
+.support-link__text {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  gap: 1px;
+}
+
+.support-link__label {
+  color: var(--text-tertiary);
+  font-size: var(--text-12);
+  line-height: 1.2;
+}
+
+.support-link__value {
+  overflow: hidden;
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  font-weight: var(--weight-semibold);
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.support-link--resource .support-link__value {
+  display: -webkit-box;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.support-link--order .support-link__value {
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: var(--text-12);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.support-link__action {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex: none;
+  color: var(--action-ink);
+  font-size: var(--text-12);
+  font-weight: var(--weight-medium);
+}
+
+.support-link--order {
+  border-left-color: var(--line-strong);
+}
+
+.support-link--order .support-link__icon {
+  color: var(--text-secondary);
+}
+
+.support-link--order .support-link__action {
+  color: var(--text-secondary);
+}

@@ -1,0 +1,132 @@
+.online-pay-button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 48px;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-full);
+  color: #fff;
+  font-size: var(--text-14);
+  font-weight: var(--weight-semibold);
+  line-height: 1.2;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out), filter var(--dur-fast) var(--ease-out);
+}
+
+.online-pay-button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0) 48%);
+  pointer-events: none;
+}
+
+.online-pay-button > * {
+  position: relative;
+  z-index: 1;
+}
+
+.online-pay-button:hover {
+  filter: brightness(1.04);
+}
+
+.online-pay-button:active {
+  transform: translateY(1px) scale(0.995);
+}
+
+.online-pay-button:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 3px;
+}
+
+.online-pay-button--alipay {
+  background: linear-gradient(135deg, #1677ff 0%, #0b5ed7 55%, #0958d9 100%);
+  box-shadow: 0 10px 24px rgba(22, 119, 255, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.online-pay-button--wechat {
+  background: linear-gradient(135deg, #22c55e 0%, #16a34a 55%, #15803d 100%);
+  box-shadow: 0 10px 24px rgba(22, 163, 74, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.online-pay-button--generic {
+  background: linear-gradient(135deg, #334155 0%, #0f172a 100%);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+.online-pay-button--split {
+  padding: 0;
+  background: #0b5ed7;
+  box-shadow: 0 10px 24px rgba(15, 52, 110, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.online-pay-button--split::before {
+  content: '／';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 3;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: var(--text-12);
+  font-weight: var(--weight-medium);
+  line-height: 1;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.online-pay-button__half {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1 1 50%;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 12px;
+  white-space: nowrap;
+}
+
+.online-pay-button__half--alipay {
+  background: linear-gradient(135deg, #1677ff 0%, #0b5ed7 100%);
+}
+
+.online-pay-button__half--wechat {
+  background: linear-gradient(135deg, #22c55e 0%, #15803d 100%);
+}
+
+.online-pay-button__brand {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+@media (max-width: 360px) {
+  .online-pay-button__half {
+    gap: 5px;
+    padding: 0 8px;
+    font-size: var(--text-12);
+  }
+
+  .online-pay-button__brand {
+    width: 19px;
+    height: 19px;
+    font-size: 10px;
+  }
+}

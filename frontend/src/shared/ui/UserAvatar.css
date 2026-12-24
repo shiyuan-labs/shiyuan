@@ -1,0 +1,147 @@
+.user-avatar-shell {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  vertical-align: middle;
+}
+
+.user-avatar-shell--framed {
+  padding: 3px;
+  border-radius: 50%;
+  background: var(--frame-ring, linear-gradient(135deg, #c7d2fe, #64748b));
+  box-shadow:
+    0 0 0 1px var(--frame-edge, rgba(15, 23, 42, 0.16)),
+    0 4px 12px var(--frame-glow, rgba(15, 23, 42, 0.12));
+}
+
+.user-avatar-shell--framed .user-avatar {
+  border: 2px solid var(--surface-1, #fff);
+}
+
+.user-avatar-shell--vip.user-avatar-shell--framed {
+  box-shadow:
+    0 0 0 1px var(--frame-edge, rgba(120, 74, 0, 0.45)),
+    0 0 0 3px rgba(255, 255, 255, 0.22),
+    0 5px 18px var(--frame-glow, rgba(245, 158, 11, 0.42));
+}
+
+.user-avatar-shell--vip.user-avatar-shell--framed::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  right: 1px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fff7d6;
+  box-shadow: 0 0 8px 2px rgba(253, 230, 138, 0.9);
+  pointer-events: none;
+}
+
+.user-avatar__level {
+  position: absolute;
+  right: -3px;
+  bottom: -2px;
+  z-index: 2;
+  display: inline-grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border: 2px solid var(--surface-1, #fff);
+  border-radius: 999px;
+  background: var(--text-primary, #1e293b);
+  color: var(--surface-1, #fff);
+  font-size: 0.5625rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  box-sizing: border-box;
+}
+
+.user-avatar-shell--vip .user-avatar__level {
+  background: linear-gradient(135deg, #8a5a00, #eab308);
+  color: #fffdf5;
+  border-color: #fff8e1;
+}
+
+/* Normal frames are unlocked for everyone. */
+.avatar-frame--normal-mist {
+  --frame-ring: linear-gradient(135deg, #dbeafe 0%, #93c5fd 42%, #64748b 100%);
+  --frame-edge: rgba(59, 130, 246, 0.28);
+  --frame-glow: rgba(59, 130, 246, 0.22);
+}
+
+.avatar-frame--normal-lime {
+  --frame-ring: linear-gradient(135deg, #ecfccb 0%, #a3e635 45%, #4d7c0f 100%);
+  --frame-edge: rgba(101, 163, 13, 0.35);
+  --frame-glow: rgba(132, 204, 22, 0.24);
+}
+
+.avatar-frame--normal-sakura {
+  --frame-ring: linear-gradient(135deg, #fff1f2 0%, #fda4af 46%, #be123c 100%);
+  --frame-edge: rgba(225, 29, 72, 0.28);
+  --frame-glow: rgba(251, 113, 133, 0.26);
+}
+
+.avatar-frame--normal-ink {
+  --frame-ring: linear-gradient(135deg, #94a3b8 0%, #334155 46%, #020617 100%);
+  --frame-edge: rgba(15, 23, 42, 0.55);
+  --frame-glow: rgba(15, 23, 42, 0.3);
+}
+
+/* VIP frames are only rendered for active members. */
+.avatar-frame--vip-gold {
+  --frame-ring: conic-gradient(from 220deg, #fef3c7, #f59e0b, #b45309, #fde68a, #f59e0b, #fef3c7);
+  --frame-edge: rgba(180, 83, 9, 0.55);
+  --frame-glow: rgba(245, 158, 11, 0.48);
+}
+
+.avatar-frame--vip-black-gold {
+  --frame-ring: conic-gradient(from 40deg, #fbbf24, #1c1917, #78350f, #fde68a, #1c1917, #fbbf24);
+  --frame-edge: rgba(120, 53, 15, 0.75);
+  --frame-glow: rgba(251, 191, 36, 0.38);
+}
+
+.avatar-frame--vip-rose-gold {
+  --frame-ring: conic-gradient(from 200deg, #ffe4e6, #fb7185, #b76e79, #fecdd3, #e11d48, #ffe4e6);
+  --frame-edge: rgba(190, 24, 93, 0.4);
+  --frame-glow: rgba(251, 113, 133, 0.46);
+}
+
+.avatar-frame--vip-emerald {
+  --frame-ring: conic-gradient(from 140deg, #d1fae5, #10b981, #065f46, #a7f3d0, #059669, #d1fae5);
+  --frame-edge: rgba(4, 120, 87, 0.45);
+  --frame-glow: rgba(16, 185, 129, 0.42);
+}
+
+.avatar-frame--vip-sapphire {
+  --frame-ring: conic-gradient(from 300deg, #dbeafe, #3b82f6, #1e3a8a, #bfdbfe, #2563eb, #dbeafe);
+  --frame-edge: rgba(29, 78, 216, 0.45);
+  --frame-glow: rgba(59, 130, 246, 0.46);
+}
+
+.avatar-frame--vip-crimson {
+  --frame-ring: conic-gradient(from 20deg, #fee2e2, #ef4444, #7f1d1d, #fecaca, #dc2626, #fee2e2);
+  --frame-edge: rgba(185, 28, 28, 0.5);
+  --frame-glow: rgba(239, 68, 68, 0.48);
+}
+
+.mobile-shell__avatar .user-avatar__level,
+.drawer__profile .user-avatar__level {
+  right: -3px;
+  bottom: -3px;
+  min-width: 16px;
+  height: 16px;
+  font-size: 0.5rem;
+}
+
+@media (max-width: 360px) {
+  .user-avatar__level {
+    min-width: 16px;
+    height: 16px;
+    padding: 0 3px;
+    font-size: 0.5rem;
+  }
+}

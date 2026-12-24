@@ -1,0 +1,144 @@
+.media-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: grid;
+  place-items: center;
+  background: rgba(12, 12, 12, 0.88);
+  padding: 18px;
+}
+
+.media-lightbox__panel {
+  display: flex;
+  flex-direction: column;
+  width: min(1100px, 100%);
+  max-height: 94vh;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  background: #161616;
+  color: #fff;
+  overflow: hidden;
+}
+
+.media-lightbox__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex: none;
+  padding: 10px 12px 10px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.media-lightbox__header strong {
+  display: block;
+  max-width: 70vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+}
+
+.media-lightbox__header span {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 11px;
+}
+
+.media-lightbox__header .ant-btn {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.media-lightbox__viewport {
+  display: grid;
+  place-items: center;
+  flex: 1;
+  min-height: 0;
+  padding: 20px;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+  overscroll-behavior: contain;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.media-lightbox__viewport--dragging {
+  cursor: grabbing;
+}
+
+.media-lightbox__viewport img {
+  max-width: 100%;
+  max-height: 72vh;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+  will-change: transform;
+  pointer-events: none;
+  transition: transform 0.12s ease-out;
+}
+
+.media-lightbox__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: none;
+  padding: 10px 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 12px;
+}
+
+.media-lightbox__toolbar a {
+  color: #fff;
+  margin-left: 8px;
+  font-size: 12px;
+}
+
+.media-lightbox__video {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  overflow: auto;
+}
+
+.media-lightbox__video video {
+  width: 100%;
+  max-height: 72vh;
+  border-radius: 6px;
+  background: #000;
+}
+
+.media-lightbox__speed {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 12px;
+}
+
+.media-lightbox__fallback {
+  display: grid;
+  place-items: center;
+  gap: 12px;
+  min-height: 240px;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 14px;
+}
+
+.media-lightbox__fallback a {
+  color: #fff;
+}
+
+@media (max-width: 640px) {
+  .media-lightbox { padding: 0; }
+  .media-lightbox__panel { max-height: 100dvh; min-height: 100dvh; border-radius: 0; border: 0; }
+  .media-lightbox__viewport { padding: 8px; }
+  .media-lightbox__viewport img { max-height: 70dvh; }
+  .media-lightbox__video video { max-height: 60dvh; }
+}

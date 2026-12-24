@@ -69,7 +69,7 @@ also needs a credible free edition that can run a real single-store business.
 
 ## Status of implementation
 
-Accepted on 2026-12-24. This repository currently contains the governance
-baseline only. Source extraction, branding migration, release gates, and the
-Pro overlay are future roadmap work; acceptance of this ADR is not evidence
-that those steps are complete.
+Accepted on 2026-12-24. The Community source boundary has since been extracted
+and prepared for the initial source import. Branding, release-gate evidence,
+and the Pro overlay remain tracked by the roadmap; acceptance of this ADR is
+not evidence that those later steps or production readiness are complete.
