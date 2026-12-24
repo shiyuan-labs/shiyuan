@@ -1,0 +1,51 @@
+name: Feature request
+description: Propose a concrete problem or capability for the Community roadmap.
+title: "[Feature]: "
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Explain the operator problem first. Requests for a feature reserved to
+        an edition are discussed against the boundary in docs/governance/EDITIONS.md.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What are you trying to do, and what blocks you today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: Describe the smallest useful outcome, including permissions, data, and failure behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Existing workarounds, simpler options, or reasons this belongs in the core.
+    validations:
+      required: false
+  - type: dropdown
+    id: contribution
+    attributes:
+      label: Willingness to contribute
+      options:
+        - I can help implement or test this
+        - I can provide test data or review
+        - I am only proposing the idea
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I read the edition boundary and understand that not every request is accepted.
+          required: true
+        - label: This proposal contains no secrets or real customer data.
+          required: true
