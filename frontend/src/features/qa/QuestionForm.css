@@ -1,0 +1,33 @@
+.question-form {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.question-form h2 {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.question-form form {
+  display: grid;
+  gap: 0.625rem;
+}
+
+.question-form label {
+  font-weight: 600;
+}
+
+.question-form textarea {
+  min-height: 6rem;
+  resize: vertical;
+  border: 1px solid var(--color-border, #e5e7eb);
+  border-radius: 0.75rem;
+  padding: 0.75rem;
+  font: inherit;
+}
+
+.question-form__error {
+  margin: 0;
+  color: var(--color-danger, #dc2626);
+  font-size: 0.875rem;
+}

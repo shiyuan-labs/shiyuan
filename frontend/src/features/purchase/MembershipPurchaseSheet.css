@@ -1,0 +1,63 @@
+.membership-purchase-sheet {
+  display: grid;
+  gap: 14px;
+}
+
+.membership-purchase-sheet__eyebrow {
+  margin: 0;
+  color: var(--color-member-gold-deep);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.membership-purchase-sheet h3 {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 20px;
+}
+
+.membership-purchase-sheet__description,
+.membership-purchase-sheet__notice {
+  margin: 0;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+
+.membership-purchase-sheet__meta {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+
+.membership-purchase-sheet__meta div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  border-radius: 14px;
+  background: var(--color-muted);
+  padding: 12px;
+}
+
+.membership-purchase-sheet__meta dt {
+  color: var(--color-text-secondary);
+  font-size: 13px;
+}
+
+.membership-purchase-sheet__meta dd {
+  margin: 0;
+  color: var(--color-text);
+  font-weight: 800;
+  text-align: right;
+}
+
+.membership-purchase-sheet__error {
+  margin: 0;
+  border-radius: 12px;
+  background: var(--action-soft);
+  color: var(--action-ink);
+  padding: 10px 12px;
+  font-size: 13px;
+  font-weight: 700;
+}

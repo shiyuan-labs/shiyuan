@@ -1,0 +1,73 @@
+.price-pair {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+  min-width: 0;
+}
+
+.price-pair--stack {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.price-pair__item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.price-pair__label {
+  flex: none;
+  color: var(--text-tertiary);
+  font-size: var(--text-11);
+  font-weight: var(--weight-regular);
+  letter-spacing: 0;
+}
+
+.price-pair__item--member .price-pair__label {
+  color: var(--action-ink);
+  font-weight: var(--weight-medium);
+}
+
+.price-pair__item--member .price {
+  color: var(--action);
+}
+
+.price-pair--with-member .price-pair__item--original .price {
+  color: var(--text-tertiary);
+  text-decoration: line-through;
+  text-decoration-color: var(--line-strong);
+  text-decoration-thickness: 1px;
+}
+
+.price-pair--single .price-pair__item--original .price {
+  color: var(--price);
+}
+
+.price-pair__free {
+  color: var(--action);
+  font-size: var(--text-15);
+  font-weight: var(--weight-semibold);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.price-pair--sm .price-pair__label {
+  font-size: var(--text-11);
+}
+
+.price-pair--md .price-pair__label {
+  font-size: var(--text-12);
+}
+
+.price-pair--lg .price-pair__label {
+  font-size: var(--text-13);
+}
+
+.price-pair--lg .price-pair__free {
+  font-size: var(--text-17);
+}

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="15" fill="#171716"/>
+  <rect x="8" y="8" width="48" height="48" rx="11" fill="#e11d2e"/>
+  <text x="32" y="43" text-anchor="middle" font-size="31" font-weight="700" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', sans-serif">拾</text>
+  <circle cx="52" cy="12" r="4" fill="#171716"/>
+</svg>

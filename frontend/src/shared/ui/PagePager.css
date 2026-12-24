@@ -1,0 +1,52 @@
+.catalog-pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-top: var(--space-6);
+  padding: var(--space-2) 0;
+}
+
+.catalog-pager button {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: var(--radius-full);
+  background: var(--surface-1);
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
+}
+
+.catalog-pager button:hover:not(:disabled) {
+  background: var(--surface-2);
+}
+
+.catalog-pager button:disabled {
+  color: var(--text-tertiary);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.catalog-pager span {
+  color: var(--text-tertiary);
+  font-size: var(--text-13);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 720px) {
+  .catalog-pager {
+    margin-top: var(--space-4);
+  }
+
+  .catalog-pager button {
+    min-height: 38px;
+    padding: 0 9px;
+    font-size: var(--text-12);
+  }
+}

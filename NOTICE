@@ -3,3 +3,12 @@ Copyright 2026 Shiyuan contributors
 
 This product includes software and documentation developed by the
 Shiyuan project contributors.
+
+The built-in demo cover illustrations and vector avatars under
+frontend/public/covers and frontend/public/avatars/builtin were generated
+specifically for this project by frontend/scripts/generate-original-artwork.py.
+They are original project artwork licensed under the Apache License 2.0; see
+frontend/ARTWORK.md and frontend/public/artwork-manifest.json.
+
+Third-party packages listed in the backend and frontend dependency manifests
+remain under their respective licenses.

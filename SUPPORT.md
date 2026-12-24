@@ -1,14 +1,15 @@
 # Support
 
-Shiyuan is in pre-alpha. There is currently no runnable public source tree or
-commercial support offering, so please do not rely on this repository for a
-production deployment yet.
+Shiyuan is in pre-alpha. The source snapshot is public for evaluation, but
+there is no supported production release or commercial support offering yet.
+Do not expose an unreviewed deployment to real customers or rely on it without
+your own backups and operational safeguards.
 
-## After the first source snapshot
+## Getting help
 
 - **Use the issue tracker** for reproducible bugs and specific feature
   proposals.
-- **Use GitHub Discussions**, once enabled, for questions, deployment notes,
+- **Use GitHub Discussions** for questions, deployment notes,
   and general design discussion.
 - **Use private vulnerability reporting** for security issues, as described in
   [SECURITY.md](SECURITY.md).

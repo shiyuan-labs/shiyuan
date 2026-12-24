@@ -1,0 +1,38 @@
+.price {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  line-height: 1.2;
+  color: var(--price);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.price__value {
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.01em;
+}
+
+.price__unit {
+  color: var(--text-tertiary);
+  font-size: var(--text-12);
+  font-weight: var(--weight-regular);
+  letter-spacing: 0;
+}
+
+.price--sm .price__value {
+  font-size: var(--text-15);
+}
+
+.price--md .price__value {
+  font-size: var(--text-17);
+}
+
+.price--lg .price__value {
+  font-size: var(--text-24);
+  line-height: 1.1;
+}
+
+.price--lg .price__unit {
+  font-size: var(--text-13);
+}

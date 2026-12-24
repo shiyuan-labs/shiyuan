@@ -1,0 +1,16 @@
+.favorite-button {
+  display: inline-flex;
+  flex: none;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.favorite-button .ui-button {
+  white-space: nowrap;
+}
+
+.favorite-button__error {
+  margin: 0;
+  color: var(--color-danger, #dc2626);
+  font-size: 0.8125rem;
+}

@@ -1,0 +1,599 @@
+@import '../design/tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  min-height: 100%;
+  background: var(--surface-0);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  touch-action: pan-x pan-y;
+}
+
+body {
+  min-height: 100%;
+  margin: 0;
+  background: var(--surface-0);
+  touch-action: pan-x pan-y;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-15);
+  line-height: var(--leading-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+#root {
+  min-height: 100%;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  min-height: var(--tap-min);
+  border: 0;
+  background: none;
+  color: inherit;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+a,
+button,
+[role='button'],
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: pan-x pan-y;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  background: var(--action-soft);
+  color: var(--text-primary);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.scroll-x-hidden {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scroll-x-hidden::-webkit-scrollbar {
+  display: none;
+}
+
+.mobile-page {
+  width: 100%;
+  max-width: var(--page-max);
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding-bottom: var(--page-pad-bottom);
+}
+
+.mobile-shell {
+  width: 100%;
+  max-width: var(--page-max);
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding-bottom: var(--page-pad-bottom);
+  background: var(--surface-0);
+}
+
+.mobile-shell__topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  height: var(--header-h);
+  padding: 0 var(--gutter);
+  background: var(--surface-1);
+}
+
+.mobile-shell__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--tap-min);
+  color: var(--text-primary);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+.brand-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 1px;
+  background: var(--action);
+}
+
+.mobile-shell__topbar-spacer {
+  flex: 1;
+}
+
+.mobile-shell__desktop-nav {
+  display: none;
+}
+
+.mobile-shell__actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: auto;
+}
+
+.mobile-shell__icon-button {
+  display: grid;
+  place-items: center;
+  width: var(--tap-min);
+  height: var(--tap-min);
+  min-height: var(--tap-min);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mobile-shell__icon-button,
+.mobile-shell__login,
+.mobile-shell__brand,
+.bottom-nav__link {
+  transition: opacity var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+}
+
+.mobile-shell__icon-button:active {
+  background: var(--surface-2);
+  opacity: 0.72;
+}
+
+.mobile-shell__login:active,
+.mobile-shell__brand:active,
+.bottom-nav__link:active {
+  opacity: 0.62;
+}
+
+.mobile-shell__icon-button--badge {
+  position: relative;
+}
+
+.mobile-shell__notice-dot {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 5px;
+  height: 5px;
+  border-radius: var(--radius-full);
+  background: var(--action);
+}
+
+.mobile-shell__login {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 15px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-full);
+  background: var(--surface-1);
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+  transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+
+.mobile-shell__login:active {
+  transform: scale(0.98);
+}
+
+.mobile-shell__avatar {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  min-height: 36px;
+  padding: 0;
+  border-radius: var(--radius-full);
+}
+
+.mobile-shell__content {
+  padding: var(--space-4) var(--gutter) 0;
+}
+
+.bottom-nav {
+  position: fixed;
+  right: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 40;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  width: min(100%, var(--page-max));
+  margin: 0 auto;
+  background: var(--surface-1);
+  padding-bottom: var(--safe-bottom);
+}
+
+.bottom-nav__link {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: var(--bottom-nav-h);
+  color: var(--text-tertiary);
+  font-size: var(--text-12);
+  font-weight: var(--weight-medium);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.bottom-nav__link--active {
+  color: var(--text-primary);
+}
+
+.bottom-nav__link--active::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 20px;
+  height: 2px;
+  background: var(--text-primary);
+}
+
+.bottom-nav__icon {
+  width: 20px;
+  height: 20px;
+}
+
+.user-avatar {
+  display: inline-grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-full);
+  background: var(--surface-2);
+  color: var(--text-primary);
+  font-size: var(--text-17);
+  font-weight: var(--weight-semibold);
+  object-fit: cover;
+}
+
+.user-avatar--image {
+  position: relative;
+  overflow: hidden;
+}
+
+.user-avatar__fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.user-avatar__image {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mobile-shell__avatar .user-avatar,
+.mobile-shell__avatar-initials {
+  width: 32px;
+  height: 32px;
+  font-size: var(--text-12);
+}
+
+.page-card {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface-1);
+  padding: var(--card-pad);
+}
+
+.page-card h1 {
+  margin: var(--space-2) 0;
+  font-size: var(--text-24);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-title);
+}
+
+.page-card p {
+  color: var(--text-secondary);
+  line-height: var(--leading-body);
+}
+
+.page-eyebrow {
+  margin: 0 0 var(--space-2);
+  color: var(--text-tertiary);
+  font-size: var(--text-12);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.home-section {
+  margin-top: var(--section-gap);
+}
+
+.home-section__title {
+  margin: 0 0 var(--space-3);
+  color: var(--text-primary);
+  font-size: var(--text-20);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-title);
+}
+
+/* Legacy text button used by older pages. */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap-min);
+  width: auto;
+  border: 1px solid transparent;
+  border-radius: var(--radius-full);
+  padding: 0 var(--space-4);
+  font-size: var(--text-15);
+  font-weight: var(--weight-medium);
+  line-height: 1.4;
+  cursor: pointer;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+.button:active {
+  opacity: 0.72;
+}
+
+.button--primary {
+  background: var(--action);
+  color: var(--text-inverse);
+}
+
+.button--secondary {
+  border-color: var(--line-strong);
+  background: var(--surface-1);
+  color: var(--text-primary);
+}
+
+/* Forms share one quiet shell. */
+input[type='text'],
+input[type='number'],
+input[type='email'],
+input[type='search'],
+input[type='password'],
+select,
+textarea {
+  width: 100%;
+  min-height: var(--tap-min);
+  padding: 10px var(--space-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-1);
+  color: var(--text-primary);
+  font-size: var(--text-15);
+  line-height: 1.45;
+  appearance: auto;
+  -webkit-appearance: auto;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-tertiary);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 1px;
+  border-color: var(--text-primary);
+}
+
+textarea {
+  min-height: 6rem;
+  resize: vertical;
+}
+
+
+/* Display headings: a serif face carries page titles and section titles,
+   while product cards, prices and controls stay in the sans text face. */
+.home-market__title h1,
+.home-section-head h2,
+.home-feed-head h2,
+.resource-list-hero h1,
+.search-page__hero h1,
+.search-page__results h2,
+.bundles-page__hero h1,
+.bundles-page__resources-head h2,
+.bundles-page__description h2,
+.articles-page__hero h1,
+.topics-page__hero h1,
+.qa-page__hero h1,
+.vip-hero h1,
+.vip-section__header h2,
+.login-page__hero h1,
+.collection-head h1,
+.collection-content h2,
+.resource-detail-hero h1,
+.resource-detail-section h2,
+.resource-detail-related h2,
+.resource-detail-engagement__header h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Account, collection and checkout pages get a wider desktop canvas while the
+   marketplace home keeps its compact mobile grid. */
+@media (min-width: 720px) {
+  .mobile-shell--wide {
+    --page-max: 1180px;
+  }
+
+  .mobile-shell--wide .mobile-shell__content {
+    padding: 0;
+  }
+
+  .mobile-shell--wide .mobile-shell__topbar {
+    padding: 0 var(--space-8);
+  }
+}
+
+@media (min-width: 760px) {
+  .mobile-shell {
+    padding-bottom: 0;
+  }
+
+  .bottom-nav {
+    display: none;
+  }
+
+  .mobile-shell__desktop-nav {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    margin-left: var(--space-5);
+  }
+
+  .mobile-shell__desktop-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 0 10px;
+    border-radius: var(--radius-full);
+    color: var(--text-secondary);
+    font-size: var(--text-13);
+    font-weight: var(--weight-medium);
+    transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+  }
+
+  .mobile-shell__desktop-link:hover {
+    background: var(--surface-2);
+    color: var(--text-primary);
+  }
+
+  .mobile-shell__desktop-link--active {
+    background: transparent;
+    color: var(--text-primary);
+    font-weight: var(--weight-semibold);
+  }
+
+  .mobile-shell__brand {
+    font-size: var(--text-20);
+  }
+}
+
+.mobile-shell--no-nav {
+  padding-bottom: 0;
+}
+
+.mobile-shell--no-nav .order-detail-page {
+  padding-bottom: var(--space-8);
+}
+
+/* Mobile app-like behavior: disable long-press selection/callout on UI copy.
+   Form controls keep normal text editing and copy/paste. */
+@media (hover: none), (pointer: coarse), (max-width: 720px) {
+  html,
+  body {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  input,
+  textarea,
+  select,
+  [contenteditable='true'] {
+    -webkit-touch-callout: default;
+    -webkit-user-select: text;
+    user-select: text;
+  }
+}
+
+/* 子页面横向展开过渡：从右侧进入，返回时从左侧进入。 */
+.mobile-shell__page-transition {
+  min-height: 1px;
+}
+
+.mobile-shell__page-transition--forward {
+  animation: mobile-page-in-forward var(--dur-base) var(--ease-out);
+}
+
+.mobile-shell__page-transition--back {
+  animation: mobile-page-in-back var(--dur-base) var(--ease-out);
+}
+
+@keyframes mobile-page-in-forward {
+  from { opacity: 0; transform: translateX(18px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes mobile-page-in-back {
+  from { opacity: 0; transform: translateX(-18px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-shell__page-transition--forward,
+  .mobile-shell__page-transition--back {
+    animation: none;
+  }
+}

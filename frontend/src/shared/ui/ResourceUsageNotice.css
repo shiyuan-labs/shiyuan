@@ -1,0 +1,29 @@
+.resource-usage-notice {
+  display: grid;
+  gap: var(--space-2);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--action);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  padding: var(--card-pad);
+}
+
+.resource-usage-notice strong {
+  color: var(--text-primary);
+  font-size: var(--text-15);
+  font-weight: var(--weight-semibold);
+}
+
+.resource-usage-notice p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--text-12);
+  line-height: 1.7;
+}
+
+.resource-usage-notice a {
+  color: var(--action-ink);
+  font-weight: var(--weight-medium);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

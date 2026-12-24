@@ -1,0 +1,328 @@
+name: shiyuan-https
+
+# Parallel HTTPS stack. It never binds 80/443; 1Panel OpenResty terminates TLS
+# and proxies https://src.best/ + /admin/ to these loopback-only containers.
+#
+# Start:
+#   docker compose -f deploy/compose.https.yml --env-file .env.https up -d --build
+
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+x-api-environment: &api-environment
+  ASPNETCORE_ENVIRONMENT: Production
+  ASPNETCORE_URLS: http://+:8080
+  Database__Provider: Postgres
+  ConnectionStrings__DefaultConnection: Host=postgres;Port=5432;Database=${POSTGRES_DB:-shiyuan};Username=${APP_DB_USER:-shiyuan}
+  JWT_KEY_FILE: /run/secrets/jwt_key
+  JWT_KEYS_JSON_FILE: /run/secrets/jwt_keys_json
+  POSTGRES_PASSWORD_FILE: /run/secrets/app_password
+  SECRET_ENCRYPTION_KEY_FILE: /run/secrets/secret_encryption_key
+  SECRET_ENCRYPTION_KEY_PREVIOUS_FILE: /run/secrets/secret_encryption_key_previous
+  REDIS_PASSWORD_FILE: /run/secrets/redis_password
+  Seed__AdminEmail: ${SEED_ADMIN_EMAIL:-admin@shiyuan.local}
+  Seed__Resources: ${SEED_RESOURCES:-true}
+  Seed__DemoContent: ${SEED_DEMO_CONTENT:-true}
+  Wallet__RegistrationBonus: ${REGISTRATION_BONUS:-0}
+  Public__BaseUrl: ${PUBLIC_WEB_URL:-https://src.best}
+  SEED_ADMIN_PASSWORD_FILE: /run/secrets/seed_admin_password
+  SEED_ADMIN_TWO_FACTOR_CODE_FILE: /run/secrets/seed_admin_two_factor_code
+  Database__AutoMigrate: ${DATABASE_AUTO_MIGRATE:-false}
+  Security__AdminIpAllowlistDisabled: ${SECURITY_ADMIN_IP_ALLOWLIST_DISABLED:-false}
+  Security__Alerts__WebhookUrl: ${SECURITY_ALERT_WEBHOOK_URL:-${ALERT_WEBHOOK_URL:-}}
+  OPS_ALERT_TOKEN_FILE: /run/secrets/ops_alert_token
+  EMAIL_RELAYS_CONFIG_FILE: /run/secrets/email_relays
+  Captcha__Enabled: ${CAPTCHA_ENABLED:-true}
+  Seed__DemoAccounts: ${SEED_DEMO_ACCOUNTS:-false}
+  Auth__ReturnTokenInBody: ${AUTH_RETURN_TOKEN_IN_BODY:-false}
+  Auth__ForceSecureCookies: ${AUTH_FORCE_SECURE_COOKIES:-true}
+  Media__AllowRemoteCrop: ${MEDIA_ALLOW_REMOTE_CROP:-false}
+  Admin__BaseUrl: ${ADMIN_BASE_URL:-https://src.best/admin}
+  Payments__Yipay__Pid: ${YIPAY_PID:-}
+  Payments__Yipay__Key: ${YIPAY_KEY:-}
+  Payments__Yipay__SubmitUrl: ${YIPAY_SUBMIT_URL:-https://z-pay.cn/submit.php}
+  Payments__Yipay__NotifyUrl: ${YIPAY_NOTIFY_URL:-https://src.best/api/payments/yipay/notify}
+  Payments__Yipay__ReturnUrl: ${YIPAY_RETURN_URL:-https://src.best/payment/return}
+  Payments__Yipay__RefundUrl: "${YIPAY_REFUND_URL:-https://zpayz.cn/api.php?act=refund}"
+  Payments__Yipay__Sitename: ${YIPAY_SITENAME:-拾源}
+  Verification__RevealCode: ${VERIFICATION_REVEAL_CODE:-false}
+  AdminTwoFactor__AllowStaticCode: ${ADMIN_TWO_FACTOR_ALLOW_STATIC_CODE:-false}
+  Verification__Smtp__Enabled: ${SMTP_ENABLED:-false}
+  Verification__Smtp__MaxAttempts: "3"
+  Verification__Smtp__ResetTimeZone: ${SMTP_RESET_TIMEZONE:-Asia/Shanghai}
+  Verification__Smtp__FromAddress: ${SMTP_FROM_ADDRESS:-noreply@src.best}
+  Verification__Smtp__FromName: ${SMTP_FROM_NAME:-拾源}
+  Verification__Smtp__Providers__0__Name: ${SMTP_1_NAME:-}
+  Verification__Smtp__Providers__0__Enabled: ${SMTP_1_ENABLED:-false}
+  Verification__Smtp__Providers__0__Mode: ${SMTP_1_MODE:-Smtp}
+  Verification__Smtp__Providers__0__Host: ${SMTP_1_HOST:-}
+  Verification__Smtp__Providers__0__Port: ${SMTP_1_PORT:-587}
+  Verification__Smtp__Providers__0__Security: ${SMTP_1_SECURITY:-starttls}
+  Verification__Smtp__Providers__0__Username: ${SMTP_1_USERNAME:-}
+  Verification__Smtp__Providers__0__Password: ${SMTP_1_PASSWORD:-}
+  Verification__Smtp__Providers__0__ApiToken: ${SMTP_1_API_TOKEN:-}
+  Verification__Smtp__Providers__0__Endpoint: ${SMTP_1_ENDPOINT:-https://send.api.mailtrap.io/api/send}
+  Verification__Smtp__Providers__0__FromAddress: ${SMTP_1_FROM_ADDRESS:-}
+  Verification__Smtp__Providers__0__FromName: ${SMTP_1_FROM_NAME:-}
+  Verification__Smtp__Providers__1__Name: ${SMTP_2_NAME:-}
+  Verification__Smtp__Providers__1__Enabled: ${SMTP_2_ENABLED:-false}
+  Verification__Smtp__Providers__1__Mode: ${SMTP_2_MODE:-Smtp}
+  Verification__Smtp__Providers__1__Host: ${SMTP_2_HOST:-}
+  Verification__Smtp__Providers__1__Port: ${SMTP_2_PORT:-587}
+  Verification__Smtp__Providers__1__Security: ${SMTP_2_SECURITY:-starttls}
+  Verification__Smtp__Providers__1__Username: ${SMTP_2_USERNAME:-}
+  Verification__Smtp__Providers__1__Password: ${SMTP_2_PASSWORD:-}
+  Verification__Smtp__Providers__1__ApiToken: ${SMTP_2_API_TOKEN:-}
+  Verification__Smtp__Providers__1__Endpoint: ${SMTP_2_ENDPOINT:-}
+  Verification__Smtp__Providers__1__FromAddress: ${SMTP_2_FROM_ADDRESS:-}
+  Verification__Smtp__Providers__1__FromName: ${SMTP_2_FROM_NAME:-}
+  Verification__Smtp__Providers__2__Name: ${SMTP_3_NAME:-}
+  Verification__Smtp__Providers__2__Enabled: ${SMTP_3_ENABLED:-false}
+  Verification__Smtp__Providers__2__Mode: ${SMTP_3_MODE:-Smtp}
+  Verification__Smtp__Providers__2__Host: ${SMTP_3_HOST:-}
+  Verification__Smtp__Providers__2__Port: ${SMTP_3_PORT:-587}
+  Verification__Smtp__Providers__2__Security: ${SMTP_3_SECURITY:-starttls}
+  Verification__Smtp__Providers__2__Username: ${SMTP_3_USERNAME:-}
+  Verification__Smtp__Providers__2__Password: ${SMTP_3_PASSWORD:-}
+  Verification__Smtp__Providers__2__ApiToken: ${SMTP_3_API_TOKEN:-}
+  Verification__Smtp__Providers__2__Endpoint: ${SMTP_3_ENDPOINT:-}
+  Verification__Smtp__Providers__2__FromAddress: ${SMTP_3_FROM_ADDRESS:-}
+  Verification__Smtp__Providers__2__FromName: ${SMTP_3_FROM_NAME:-}
+  Verification__Smtp__Providers__3__Name: ${SMTP_4_NAME:-}
+  Verification__Smtp__Providers__3__Enabled: ${SMTP_4_ENABLED:-false}
+  Verification__Smtp__Providers__3__Mode: ${SMTP_4_MODE:-Smtp}
+  Verification__Smtp__Providers__3__Host: ${SMTP_4_HOST:-}
+  Verification__Smtp__Providers__3__Port: ${SMTP_4_PORT:-587}
+  Verification__Smtp__Providers__3__Security: ${SMTP_4_SECURITY:-starttls}
+  Verification__Smtp__Providers__3__Username: ${SMTP_4_USERNAME:-}
+  Verification__Smtp__Providers__3__Password: ${SMTP_4_PASSWORD:-}
+  Verification__Smtp__Providers__3__ApiToken: ${SMTP_4_API_TOKEN:-}
+  Verification__Smtp__Providers__3__Endpoint: ${SMTP_4_ENDPOINT:-}
+  Verification__Smtp__Providers__3__FromAddress: ${SMTP_4_FROM_ADDRESS:-}
+  Verification__Smtp__Providers__3__FromName: ${SMTP_4_FROM_NAME:-}
+  Observability__ServiceName: shiyuan-api-https
+  Observability__OtlpEndpoint: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
+  Storage__LocalRoot: /app/wwwroot/uploads
+  MediaLibrary__Root: /app/media-library
+  MediaLibrary__PublicBaseUrl: /media-library
+  Redis__Connection: ${REDIS_CONNECTION:-redis:6379}
+
+secrets:
+  jwt_key:
+    file: ${SECRETS_DIR:-./secrets}/jwt_key
+  jwt_keys_json:
+    file: ${SECRETS_DIR:-./secrets}/jwt_keys.json
+  postgres_password:
+    file: ${SECRETS_DIR:-./secrets}/postgres_password
+  secret_encryption_key:
+    file: ${SECRETS_DIR:-./secrets}/secret_encryption_key
+  secret_encryption_key_previous:
+    file: ${SECRETS_DIR:-./secrets}/secret_encryption_key_previous
+  redis_password:
+    file: ${SECRETS_DIR:-./secrets}/redis_password
+  seed_admin_password:
+    file: ${SECRETS_DIR:-./secrets}/seed_admin_password
+  seed_admin_two_factor_code:
+    file: ${SECRETS_DIR:-./secrets}/seed_admin_two_factor_code
+  migrator_password:
+    file: ${SECRETS_DIR:-./secrets}/migrator_password
+  app_password:
+    file: ${SECRETS_DIR:-./secrets}/app_password
+  ops_alert_token:
+    file: ${SECRETS_DIR:-./secrets}/ops_alert_token
+  email_relays:
+    file: ${SECRETS_DIR:-./secrets}/email_relays.json
+
+services:
+  postgres:
+    image: postgres:18-alpine@sha256:10a5c69a83035ab5239f5620d708520e8b28f5aa1f2b20143e6024532edadfb5
+    restart: unless-stopped
+    logging: *default-logging
+    networks:
+      - backend
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-shiyuan}
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+      POSTGRES_DB: ${POSTGRES_DB:-shiyuan}
+    secrets:
+      - postgres_password
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-15533}:5432"
+    volumes:
+      - pg-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build:
+      context: ..
+      dockerfile: backend/Shiyuan.Api/Dockerfile
+    image: shiyuan-api:https
+    restart: unless-stopped
+    logging: *default-logging
+    networks:
+      - backend
+      - edge
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    environment: *api-environment
+    secrets:
+      - jwt_key
+      - jwt_keys_json
+      - app_password
+      - secret_encryption_key
+      - secret_encryption_key_previous
+      - redis_password
+      - seed_admin_password
+      - seed_admin_two_factor_code
+      - ops_alert_token
+      - email_relays
+    ports:
+      - "127.0.0.1:${API_PORT:-15235}:8080"
+    volumes:
+      - api-uploads:/app/wwwroot/uploads
+      - ${MEDIA_LIBRARY_HOST_PATH:-../media-library}:/app/media-library
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "timeout 2 bash -c '</dev/tcp/127.0.0.1/8080' || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  migrate:
+    image: shiyuan-api:https
+    profiles: ["tools"]
+    restart: "no"
+    logging: *default-logging
+    networks:
+      - backend
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    environment:
+      <<: *api-environment
+      ConnectionStrings__DefaultConnection: Host=postgres;Port=5432;Database=${POSTGRES_DB:-shiyuan};Username=${MIGRATOR_DB_USER:-shiyuan_migrator}
+      POSTGRES_PASSWORD_FILE: /run/secrets/migrator_password
+      Database__AutoMigrate: "true"
+    secrets:
+      - jwt_key
+      - jwt_keys_json
+      - migrator_password
+      - secret_encryption_key
+      - secret_encryption_key_previous
+      - redis_password
+      - seed_admin_password
+      - seed_admin_two_factor_code
+      - ops_alert_token
+      - email_relays
+    depends_on:
+      postgres:
+        condition: service_healthy
+    command: ["--migrate"]
+
+  admin:
+    build:
+      context: ..
+      dockerfile: admin/Dockerfile
+      args:
+        VITE_ADMIN_BASE: /admin/
+    image: shiyuan-admin:https
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /var/cache/nginx
+      - /var/run
+      - /tmp
+    logging: *default-logging
+    networks:
+      - edge
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    ports:
+      - "127.0.0.1:${ADMIN_PORT:-18082}:8080"
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/healthz >/dev/null || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  web:
+    build:
+      context: ..
+      dockerfile: frontend/Dockerfile
+      args:
+        VITE_API_BASE_URL: /api
+        VITE_ADMIN_BASE_URL: ${ADMIN_BASE_URL:-https://src.best/admin}
+    image: shiyuan-web:https
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /var/cache/nginx
+      - /var/run
+      - /tmp
+    logging: *default-logging
+    networks:
+      - edge
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    ports:
+      - "127.0.0.1:${WEB_PORT:-18081}:8080"
+    volumes:
+      - ${MEDIA_LIBRARY_HOST_PATH:-../media-library}:/usr/share/nginx/html/media-library:ro
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/healthz >/dev/null || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine@sha256:8da19c7399dca900c6822a1cf30f9d2285585e2c4b457ff4095b0f4500054d3f
+    restart: unless-stopped
+    logging: *default-logging
+    networks:
+      - backend
+    secrets:
+      - redis_password
+    command: ["sh", "-c", "redis-server --appendonly yes --requirepass \"$$(cat /run/secrets/redis_password)\""]
+    ports:
+      - "127.0.0.1:${REDIS_PORT:-16380}:6379"
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a \"$$(cat /run/secrets/redis_password)\" ping | grep -q PONG"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+networks:
+  edge:
+  backend:
+    internal: true
+
+volumes:
+  pg-data:
+  api-uploads:
+  redis-data:

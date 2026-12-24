@@ -1,10 +1,9 @@
 # Edition boundary
 
 This document defines the intended boundary between **Shiyuan Community
-Edition** and **Shiyuan Pro / Sponsor Edition**. It governs future source
-imports and releases; the public repository currently contains governance
-documents only. Listing a capability here describes a product boundary, not
-an implemented feature.
+Edition** and **Shiyuan Pro / Sponsor Edition**. It governs source snapshots
+and releases. Listing a capability here describes a product boundary, not a
+claim that every capability is complete or production-ready.
 
 ## Edition definitions
 

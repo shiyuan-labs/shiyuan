@@ -1,0 +1,83 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /frontend
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      frontend:
+        patterns:
+          - "*"
+    ignore:
+      # typescript-eslint 8.x only supports TypeScript < 6.1.
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+    labels:
+      - dependencies
+
+  - package-ecosystem: npm
+    directory: /admin
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      admin:
+        patterns:
+          - "*"
+    ignore:
+      # Keep TypeScript aligned with the frontend until tooling catches up.
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+    labels:
+      - dependencies
+
+  - package-ecosystem: nuget
+    directory: /backend
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      backend:
+        patterns:
+          - "*"
+    ignore:
+      # 8.x is Xceed-licensed and removes APIs used by the tests.
+      - dependency-name: "FluentAssertions"
+        update-types: ["version-update:semver-major"]
+    labels:
+      - dependencies
+
+  - package-ecosystem: docker
+    directory: /backend/Shiyuan.Api
+    schedule:
+      interval: weekly
+    labels:
+      - dependencies
+
+  - package-ecosystem: docker
+    directory: /frontend
+    schedule:
+      interval: weekly
+    ignore:
+      # Stay on the current Node LTS line; major upgrades are manual.
+      - dependency-name: "node"
+    labels:
+      - dependencies
+
+  - package-ecosystem: docker
+    directory: /admin
+    schedule:
+      interval: weekly
+    ignore:
+      # Stay on the current Node LTS line; major upgrades are manual.
+      - dependency-name: "node"
+    labels:
+      - dependencies
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    labels:
+      - dependencies

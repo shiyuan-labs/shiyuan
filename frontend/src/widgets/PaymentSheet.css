@@ -1,0 +1,71 @@
+.payment-sheet {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.payment-sheet__eyebrow {
+  margin: 0;
+  color: var(--color-primary);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+}
+
+.payment-sheet__meta {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-muted);
+}
+
+.payment-sheet__meta div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.payment-sheet__meta dt {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.payment-sheet__meta dd {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-weight: 700;
+}
+
+.payment-sheet__notice {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  line-height: 1.6;
+}
+
+.payment-sheet__error {
+  margin: 0;
+  color: var(--color-danger);
+  font-size: var(--font-size-sm);
+}
+
+.payment-sheet__online-pay {
+  width: 100%;
+}
+
+.payment-sheet__checkin dd {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.payment-sheet__checkin input {
+  width: 110px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-sm);
+  padding: 6px 8px;
+  text-align: right;
+}

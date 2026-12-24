@@ -1,0 +1,179 @@
+.unban-page {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 640px;
+  margin: 0 auto;
+  padding: var(--space-4) 0 calc(var(--bottom-nav-h) + var(--space-6));
+}
+
+.unban-page__back {
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--text-tertiary);
+  font-size: var(--text-12);
+  text-decoration: none;
+}
+
+.unban-page__hero {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.unban-page__hero h1 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: var(--text-28);
+  line-height: 1.2;
+}
+
+.unban-page__hero p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--text-13);
+  line-height: 1.6;
+}
+
+.unban-page__card {
+  display: grid;
+  gap: var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface-1);
+  padding: var(--card-pad);
+}
+
+.unban-page__card h2 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: var(--text-20);
+}
+
+.unban-page__card p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--text-13);
+  line-height: 1.65;
+}
+
+.unban-page__warning {
+  border-left: 4px solid var(--action);
+  background: var(--action-soft);
+}
+
+.unban-page__form label {
+  color: var(--text-tertiary);
+  font-size: var(--text-12);
+}
+
+.unban-page__form > input {
+  width: 100%;
+  min-height: var(--tap-min);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-1);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: var(--text-13);
+  padding: 0 var(--space-3);
+}
+
+.unban-page__form > input:focus {
+  border-color: var(--action);
+  outline: 2px solid var(--action-soft);
+}
+
+.unban-page__agreement {
+  display: grid;
+  gap: var(--space-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  padding: var(--space-3);
+}
+
+.unban-page__agreement p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--text-12);
+  line-height: 1.7;
+}
+
+.unban-page__consent {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  color: var(--text-secondary) !important;
+  font-size: var(--text-12) !important;
+  line-height: 1.5;
+}
+
+.unban-page__consent input {
+  margin-top: 3px;
+  accent-color: var(--action);
+}
+
+.unban-page__consent a,
+.unban-page__link {
+  color: var(--action-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.unban-page__form .ui-button {
+  width: 100%;
+  justify-content: center;
+}
+
+.unban-page__error,
+.unban-page__success {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-12);
+}
+
+.unban-page__error {
+  background: var(--action-soft);
+  color: var(--action-ink);
+}
+
+.unban-page__success {
+  background: var(--surface-2);
+  color: var(--text-secondary);
+}
+
+.unban-page__status {
+  display: grid;
+  gap: 0;
+  margin: 0;
+}
+
+.unban-page__status > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  border-bottom: 1px solid var(--line);
+  padding: var(--space-2) 0;
+}
+
+.unban-page__status > div:last-child {
+  border-bottom: 0;
+}
+
+.unban-page__status dt {
+  color: var(--text-tertiary);
+  font-size: var(--text-12);
+}
+
+.unban-page__status dd {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.unban-page__hint {
+  color: var(--text-tertiary);
+  font-size: var(--text-12);
+}

@@ -1,0 +1,178 @@
+using Microsoft.EntityFrameworkCore;
+using Shiyuan.Api.Domain;
+using Shiyuan.Api.Platform.Outbox;
+
+namespace Shiyuan.Api.Data;
+
+public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
+{
+    public DbSet<AdminRole> AdminRoles => Set<AdminRole>();
+    public DbSet<Organization> Organizations => Set<Organization>();
+    public DbSet<Department> Departments => Set<Department>();
+    public DbSet<User> Users => Set<User>();
+    public DbSet<UserSession> UserSessions => Set<UserSession>();
+    public DbSet<MediaAsset> MediaAssets => Set<MediaAsset>();
+    public DbSet<MediaAssetVersion> MediaAssetVersions => Set<MediaAssetVersion>();
+    public DbSet<Category> Categories => Set<Category>();
+    public DbSet<ResourceItem> Resources => Set<ResourceItem>();
+    public DbSet<Article> Articles => Set<Article>();
+    public DbSet<TopicPage> Topics => Set<TopicPage>();
+    public DbSet<Campaign> Campaigns => Set<Campaign>();
+    public DbSet<GroupBuyTeam> GroupBuyTeams => Set<GroupBuyTeam>();
+    public DbSet<GroupBuyMember> GroupBuyMembers => Set<GroupBuyMember>();
+    public DbSet<ResourceBundle> ResourceBundles => Set<ResourceBundle>();
+    public DbSet<ResourceSlugAlias> ResourceSlugAliases => Set<ResourceSlugAlias>();
+    public DbSet<RechargePackage> RechargePackages => Set<RechargePackage>();
+    public DbSet<PaymentChannel> PaymentChannels => Set<PaymentChannel>();
+    public DbSet<Notice> Notices => Set<Notice>();
+    public DbSet<UserNoticeRead> UserNoticeReads => Set<UserNoticeRead>();
+    public DbSet<MembershipPlan> MembershipPlans => Set<MembershipPlan>();
+    public DbSet<MembershipSubscription> MembershipSubscriptions => Set<MembershipSubscription>();
+    public DbSet<CustomerServiceTicket> CustomerServiceTickets => Set<CustomerServiceTicket>();
+    public DbSet<TicketMessage> TicketMessages => Set<TicketMessage>();
+    public DbSet<TicketStatusHistory> TicketStatusHistories => Set<TicketStatusHistory>();
+    public DbSet<RefundRequest> RefundRequests => Set<RefundRequest>();
+    public DbSet<Order> Orders => Set<Order>();
+    public DbSet<OrderItem> OrderItems => Set<OrderItem>();
+    public DbSet<ResourceDeliveryGrant> ResourceDeliveryGrants => Set<ResourceDeliveryGrant>();
+    public DbSet<ResourceDeliveryOpenLog> ResourceDeliveryOpenLogs => Set<ResourceDeliveryOpenLog>();
+    public DbSet<UserViolation> UserViolations => Set<UserViolation>();
+    public DbSet<UnbanAppeal> UnbanAppeals => Set<UnbanAppeal>();
+    public DbSet<ImageHashBlocklist> ImageHashBlocklist => Set<ImageHashBlocklist>();
+    public DbSet<Favorite> Favorites => Set<Favorite>();
+    public DbSet<BundleFavorite> BundleFavorites => Set<BundleFavorite>();
+    public DbSet<Comment> Comments => Set<Comment>();
+    public DbSet<ResourceQuestion> Questions => Set<ResourceQuestion>();
+    public DbSet<Banner> Banners => Set<Banner>();
+    public DbSet<SiteSettings> SiteSettings => Set<SiteSettings>();
+    public DbSet<LoginSecuritySettings> LoginSecuritySettings => Set<LoginSecuritySettings>();
+    public DbSet<Coupon> Coupons => Set<Coupon>();
+    public DbSet<UserCoupon> UserCoupons => Set<UserCoupon>();
+    public DbSet<AuditLog> AuditLogs => Set<AuditLog>();
+    public DbSet<RiskEvent> RiskEvents => Set<RiskEvent>();
+    public DbSet<PageConfig> PageConfigs => Set<PageConfig>();
+    public DbSet<OutboxMessage> OutboxMessages => Set<OutboxMessage>();
+    public DbSet<WalletTransaction> WalletTransactions => Set<WalletTransaction>();
+    public DbSet<ExperienceTransaction> ExperienceTransactions => Set<ExperienceTransaction>();
+    public DbSet<UserCheckIn> UserCheckIns => Set<UserCheckIn>();
+    public DbSet<PaymentAttempt> PaymentAttempts => Set<PaymentAttempt>();
+    public DbSet<EmailRelayProvider> EmailRelayProviders => Set<EmailRelayProvider>();
+    public DbSet<EmailTestTemplateSettings> EmailTestTemplateSettings => Set<EmailTestTemplateSettings>();
+    public DbSet<EmailSendLog> EmailSendLogs => Set<EmailSendLog>();
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity<AdminRole>().HasIndex(x => x.Code).IsUnique();
+        modelBuilder.Entity<Organization>().HasIndex(x => x.Code).IsUnique();
+        modelBuilder.Entity<Department>().HasIndex(x => x.Code).IsUnique();
+        modelBuilder.Entity<Department>().HasOne(x => x.Organization).WithMany().HasForeignKey(x => x.OrganizationId).OnDelete(DeleteBehavior.Cascade);
+        modelBuilder.Entity<User>().HasIndex(x => x.Email).IsUnique();
+        modelBuilder.Entity<UserSession>().HasIndex(x => x.RefreshTokenHash).IsUnique();
+        modelBuilder.Entity<UserSession>().HasIndex(x => new { x.UserId, x.ExpiresAt });
+        modelBuilder.Entity<UserSession>().HasOne(x => x.User).WithMany().HasForeignKey(x => x.UserId).OnDelete(DeleteBehavior.Cascade);
+        modelBuilder.Entity<User>().HasOne(x => x.AdminRole).WithMany().HasForeignKey(x => x.AdminRoleId).OnDelete(DeleteBehavior.SetNull);
+        modelBuilder.Entity<User>().HasOne(x => x.Organization).WithMany().HasForeignKey(x => x.OrganizationId).OnDelete(DeleteBehavior.SetNull);
+        modelBuilder.Entity<User>().HasOne(x => x.Department).WithMany().HasForeignKey(x => x.DepartmentId).OnDelete(DeleteBehavior.SetNull);
+        modelBuilder.Entity<MediaAsset>().HasIndex(x => new { x.UsageTag, x.SortOrder });
+        modelBuilder.Entity<MediaAssetVersion>().HasIndex(x => new { x.MediaAssetId, x.CreatedAt });
+        modelBuilder.Entity<MediaAssetVersion>().HasOne<MediaAsset>().WithMany().HasForeignKey(x => x.MediaAssetId).OnDelete(DeleteBehavior.Cascade);
+        modelBuilder.Entity<Category>().HasIndex(x => x.Slug).IsUnique();
+        modelBuilder.Entity<ResourceItem>().HasIndex(x => x.Slug).IsUnique();
+        modelBuilder.Entity<ResourceSlugAlias>().HasIndex(x => x.Slug).IsUnique();
+        modelBuilder.Entity<ResourceSlugAlias>().HasIndex(x => x.ResourceItemId);
+        modelBuilder.Entity<ResourceItem>().HasIndex(x => new { x.IsActive, x.PublishedAt });
+        modelBuilder.Entity<ResourceItem>().Property(x => x.IsActive).HasDefaultValue(true);
+        modelBuilder.Entity<Article>().HasIndex(x => x.Slug).IsUnique();
+        modelBuilder.Entity<TopicPage>().HasIndex(x => x.Slug).IsUnique();
+        modelBuilder.Entity<Campaign>().HasIndex(x => x.Slug).IsUnique();
+        modelBuilder.Entity<GroupBuyTeam>().HasIndex(x => new { x.CampaignId, x.Status, x.ExpiresAt });
+        modelBuilder.Entity<GroupBuyTeam>().HasIndex(x => x.ResourceItemId);
+        modelBuilder.Entity<GroupBuyMember>().HasIndex(x => new { x.CampaignId, x.UserId });
+        modelBuilder.Entity<GroupBuyMember>().HasIndex(x => x.TeamId);
+        modelBuilder.Entity<ResourceBundle>().HasIndex(x => x.Slug).IsUnique();
+        modelBuilder.Entity<Coupon>().HasIndex(x => x.Code).IsUnique();
+        modelBuilder.Entity<UserCoupon>().HasIndex(x => new { x.UserId, x.Status, x.ExpiresAt });
+        modelBuilder.Entity<UserCoupon>().HasIndex(x => new { x.CouponId, x.UserId });
+        modelBuilder.Entity<UserCoupon>().HasOne<Coupon>().WithMany().HasForeignKey(x => x.CouponId).OnDelete(DeleteBehavior.Cascade);
+        modelBuilder.Entity<PaymentChannel>().HasIndex(x => x.Code).IsUnique();
+        modelBuilder.Entity<UserNoticeRead>().HasIndex(x => new { x.UserId, x.NoticeId }).IsUnique();
+        modelBuilder.Entity<UnbanAppeal>().HasIndex(x => x.UserId).IsUnique();
+        modelBuilder.Entity<ImageHashBlocklist>().HasIndex(x => x.Hash).IsUnique();
+        modelBuilder.Entity<UserViolation>().HasIndex(x => new { x.UserId, x.TargetType, x.TargetId });
+        modelBuilder.Entity<Comment>().HasIndex(x => new { x.ResourceItemId, x.ModerationStatus, x.IsHidden });
+        modelBuilder.Entity<MembershipPlan>().HasIndex(x => x.Slug).IsUnique();
+        modelBuilder.Entity<CustomerServiceTicket>().HasIndex(x => new { x.UserId, x.CreatedAt });
+        modelBuilder.Entity<CustomerServiceTicket>().HasIndex(x => x.Status);
+        modelBuilder.Entity<TicketMessage>().HasIndex(x => new { x.TicketId, x.CreatedAt });
+        modelBuilder.Entity<TicketStatusHistory>().HasIndex(x => new { x.TicketId, x.CreatedAt });
+        modelBuilder.Entity<Notice>().HasIndex(x => x.EventId).IsUnique();
+        modelBuilder.Entity<Notice>().Property(x => x.Kind).HasDefaultValue(NoticeKind.Announcement);
+        modelBuilder.Entity<Notice>().Property(x => x.CloseMode).HasDefaultValue("dismissible");
+        modelBuilder.Entity<Notice>().Property(x => x.ConfirmText).HasDefaultValue("我知道了");
+        modelBuilder.Entity<Notice>().Property(x => x.ReopenPolicy).HasDefaultValue("navigation");
+        modelBuilder.Entity<Notice>().Property(x => x.ReopenDelaySeconds).HasDefaultValue(1800);
+        modelBuilder.Entity<RefundRequest>().HasIndex(x => x.OrderId).IsUnique();
+        modelBuilder.Entity<RechargePackage>().Property(x => x.Name).HasMaxLength(120);
+        modelBuilder.Entity<RechargePackage>().Property(x => x.Badge).HasMaxLength(40);
+        modelBuilder.Entity<RechargePackage>().Property(x => x.BonusResourceIds).HasMaxLength(500);
+        modelBuilder.Entity<Order>().HasIndex(x => x.RechargePackageId);
+        modelBuilder.Entity<RefundRequest>().HasIndex(x => x.Status);
+        modelBuilder.Entity<RefundRequest>().Property(x => x.ProviderRefundNo).HasMaxLength(120);
+        modelBuilder.Entity<Order>().HasIndex(x => x.OrderNo).IsUnique();
+        modelBuilder.Entity<Order>().HasIndex(x => new { x.UserId, x.Status, x.Type, x.CreatedAt });
+        modelBuilder.Entity<Order>().HasIndex(x => new { x.UserId, x.ClientRequestId }).IsUnique();
+        modelBuilder.Entity<Order>().Property(x => x.ClientRequestId).HasMaxLength(100);
+        modelBuilder.Entity<WalletTransaction>().HasIndex(x => new { x.UserId, x.CreatedAt });
+        modelBuilder.Entity<WalletTransaction>().HasIndex(x => x.IdempotencyKey).IsUnique();
+        modelBuilder.Entity<WalletTransaction>().Property(x => x.IdempotencyKey).HasMaxLength(120);
+        modelBuilder.Entity<ExperienceTransaction>().HasIndex(x => x.IdempotencyKey).IsUnique();
+        modelBuilder.Entity<ExperienceTransaction>().HasIndex(x => new { x.UserId, x.CreatedAt });
+        modelBuilder.Entity<ExperienceTransaction>().Property(x => x.IdempotencyKey).HasMaxLength(120);
+        modelBuilder.Entity<ExperienceTransaction>().Property(x => x.Type).HasMaxLength(40);
+        modelBuilder.Entity<ExperienceTransaction>().Property(x => x.ReferenceType).HasMaxLength(40);
+        modelBuilder.Entity<ExperienceTransaction>().Property(x => x.ReferenceId).HasMaxLength(80);
+        modelBuilder.Entity<UserCheckIn>().HasIndex(x => new { x.UserId, x.CheckInDate }).IsUnique();
+        modelBuilder.Entity<WalletTransaction>().Property(x => x.ReferenceNo).HasMaxLength(80);
+        modelBuilder.Entity<PaymentAttempt>().HasIndex(x => x.IdempotencyKey).IsUnique();
+        modelBuilder.Entity<PaymentAttempt>().HasIndex(x => new { x.OrderId, x.CreatedAt });
+        modelBuilder.Entity<PaymentAttempt>().Property(x => x.Provider).HasMaxLength(40);
+        modelBuilder.Entity<PaymentAttempt>().Property(x => x.ProviderReference).HasMaxLength(120);
+        modelBuilder.Entity<PaymentAttempt>().Property(x => x.IdempotencyKey).HasMaxLength(120);
+        modelBuilder.Entity<PaymentAttempt>().Property(x => x.ErrorCode).HasMaxLength(80);
+        modelBuilder.Entity<PaymentAttempt>().Property(x => x.ErrorMessage).HasMaxLength(1000);
+        modelBuilder.Entity<ResourceDeliveryGrant>().HasIndex(x => new { x.UserId, x.ResourceItemId }).IsUnique();
+        modelBuilder.Entity<Coupon>().HasIndex(x => x.Code).IsUnique();
+        modelBuilder.Entity<Favorite>().HasIndex(x => new { x.UserId, x.ResourceItemId }).IsUnique();
+        modelBuilder.Entity<BundleFavorite>().HasIndex(x => new { x.UserId, x.ResourceBundleId }).IsUnique();
+        modelBuilder.Entity<AuditLog>().HasIndex(x => x.CreatedAt);
+        modelBuilder.Entity<RiskEvent>().HasIndex(x => x.CreatedAt);
+        modelBuilder.Entity<RiskEvent>().HasIndex(x => new { x.SourceType, x.SourceId, x.EventType }).IsUnique();
+        modelBuilder.Entity<PageConfig>().HasIndex(x => new { x.PageId, x.ConfigKey }).IsUnique();
+        modelBuilder.Entity<PageConfig>().HasIndex(x => x.PageId);
+        modelBuilder.Entity<OutboxMessage>().HasIndex(x => x.EventId).IsUnique();
+        modelBuilder.Entity<OutboxMessage>().HasIndex(x => new { x.Status, x.NextRetryAt });
+        modelBuilder.Entity<OutboxMessage>().Property(x => x.EventType).HasMaxLength(200);
+        modelBuilder.Entity<OutboxMessage>().Property(x => x.LastError).HasMaxLength(2000);
+        modelBuilder.Entity<EmailRelayProvider>().HasIndex(x => x.Name).IsUnique();
+        modelBuilder.Entity<EmailRelayProvider>().Property(x => x.Name).HasMaxLength(80);
+        modelBuilder.Entity<EmailRelayProvider>().Property(x => x.Mode).HasMaxLength(40);
+        modelBuilder.Entity<EmailRelayProvider>().Property(x => x.LastError).HasMaxLength(1000);
+        modelBuilder.Entity<EmailRelayProvider>().Property(x => x.DisabledReason).HasMaxLength(1000);
+        modelBuilder.Entity<EmailSendLog>().HasIndex(x => new { x.ProviderId, x.CreatedAt });
+        modelBuilder.Entity<EmailSendLog>().HasIndex(x => new { x.Success, x.CreatedAt });
+        modelBuilder.Entity<EmailSendLog>().Property(x => x.ProviderName).HasMaxLength(80);
+        modelBuilder.Entity<EmailSendLog>().Property(x => x.ProviderMode).HasMaxLength(40);
+        modelBuilder.Entity<EmailSendLog>().Property(x => x.Destination).HasMaxLength(320);
+        modelBuilder.Entity<EmailSendLog>().Property(x => x.Purpose).HasMaxLength(40);
+        modelBuilder.Entity<EmailSendLog>().Property(x => x.ErrorMessage).HasMaxLength(1000);
+
+        // Keep money/rate columns exact in PostgreSQL instead of provider-default numeric.
+        foreach (var property in modelBuilder.Model.GetEntityTypes()
+                     .SelectMany(entity => entity.GetProperties())
+                     .Where(property => property.ClrType == typeof(decimal) || property.ClrType == typeof(decimal?)))
+        {
+            property.SetPrecision(18);
+            property.SetScale(2);
+        }
+    }
+}

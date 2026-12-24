@@ -1,0 +1,202 @@
+.vip-page {
+  min-height: 100%;
+  padding: 12px 16px calc(88px + var(--safe-bottom));
+}
+
+.vip-hero {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface-1);
+  color: var(--text-primary);
+}
+
+.vip-hero__eyebrow {
+  margin: 0 0 8px;
+  color: var(--text-tertiary);
+  font-size: var(--text-12);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.vip-hero h1 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: var(--text-24);
+  font-weight: var(--weight-semibold);
+  line-height: 1.25;
+}
+
+.vip-hero__subtitle {
+  margin: 10px 0 0;
+  color: var(--text-secondary);
+  font-size: var(--text-15);
+  font-weight: var(--weight-medium);
+  line-height: 1.5;
+}
+
+.vip-hero__description {
+  margin: 8px 0 0;
+  color: var(--text-tertiary);
+  font-size: var(--text-13);
+  line-height: 1.55;
+}
+
+.vip-section {
+  margin-top: 16px;
+}
+
+.vip-section__header {
+  margin-bottom: 10px;
+}
+
+.vip-section__header h2 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: var(--text-20);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-title);
+}
+
+.vip-section__header p {
+  margin: 5px 0 0;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+
+.vip-rules {
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+
+.vip-rules > div {
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.vip-rules dt {
+  flex: none;
+  width: 64px;
+  color: var(--text-tertiary);
+  font-size: var(--text-12);
+  line-height: 1.5;
+}
+
+.vip-rules dd {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--text-13);
+  line-height: 1.55;
+}
+
+.vip-benefit-grid,
+.vip-plan-grid {
+  display: grid;
+  gap: 12px;
+}
+
+.vip-benefit-card h3 {
+  margin: 0 0 6px;
+  color: var(--color-text);
+  font-size: 16px;
+}
+
+.vip-benefit-card p {
+  margin: 0;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+
+.vip-coupon-field {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface-1);
+  padding: 14px;
+}
+
+.vip-coupon-field span {
+  color: var(--color-text);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.vip-coupon-field input {
+  min-height: 42px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-muted);
+  color: var(--color-text);
+  padding: 0 12px;
+  font: inherit;
+}
+
+.vip-coupon-field input:focus {
+  border-color: var(--action);
+  outline: 2px solid var(--action-soft);
+}
+
+.vip-page__warning {
+  margin: 0 0 12px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--color-warning) 12%, #fff);
+  color: var(--color-warning);
+  padding: 10px 12px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.membership-plan-card {
+  display: grid;
+  gap: 12px;
+  border: 1px solid transparent;
+}
+
+.membership-plan-card--recommended,
+.membership-plan-card--gold-border {
+  border-color: var(--action);
+}
+
+.membership-plan-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.membership-plan-card__header h3 {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 18px;
+}
+
+.membership-plan-card__header p,
+.membership-plan-card__description,
+.membership-plan-card__discount {
+  margin: 4px 0 0;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+
+.membership-plan-card__price {
+  color: var(--price);
+  font-size: 28px;
+  line-height: 1;
+}
+
+.membership-plan-card__discount {
+  color: var(--action-ink);
+  font-weight: 800;
+}
+
+@media (min-width: 720px) {
+  .vip-benefit-grid,
+  .vip-plan-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
